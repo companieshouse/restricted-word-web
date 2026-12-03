@@ -136,5 +136,8 @@
     "nodemon": {
       "chokidar": "4.0.3"
     }
+  },
+  "allowScripts": {
+    "@parcel/watcher": false
   }
 }
