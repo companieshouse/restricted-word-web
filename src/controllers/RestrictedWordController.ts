@@ -230,12 +230,7 @@ class RestrictedWordController {
     private static haveCategoriesChanged(categories: string[], originalCategories: string[]) {
         return (
             categories.length !== originalCategories.length ||
-            categories.find(element => {
-                if (!originalCategories.includes(element)) {
-                    return true;
-                }
-                return false;
-            })
+            categories.some(element => !originalCategories.includes(element))
         );
     }
 

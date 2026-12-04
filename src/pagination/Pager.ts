@@ -44,12 +44,10 @@ class Pager<T> {
     }
 
     public pageResults(): T[] {
-        const pagedResults = this._results.slice(
+        return this._results.slice(
             (this._currentPage - 1) * this._resultsPerPage,
             this._currentPage * this._resultsPerPage
         );
-
-        return pagedResults;
     }
 }
 
