@@ -713,6 +713,38 @@ describe("RestrictedWordController", function () {
             );
         });
 
+        it("ignores non-string deletedStatus and filterSuperRestricted values", async function () {
+            if (mockRequest.query.returns) {
+                mockRequest.query.returns({
+                    filterWord: "",
+                    deletedStatus: { a: "Deleted" },
+                    filterSuperRestricted: ["Super"],
+                });
+            }
+
+            await restrictedWordController.getAllWords(mockRequest, mockResponse);
+
+            mockApiClient.received().getAllRestrictedWords(
+                Arg.is((options: any) => {
+                    expect(options.deleted).to.not.exist;
+                    expect(options.superRestricted).to.not.exist;
+
+                    return true;
+                })
+            );
+
+            mockResponse.received().render(
+                getAllWordsViewName,
+                Arg.is((options: any) => {
+                    expect(options.filterParams.status).to.be.undefined;
+                    expect(options.filterParams.superRestricted).to.be.undefined;
+                    expect(options.filterUrl).to.equal("?");
+
+                    return true;
+                })
+            );
+        });
+
         it("handles selecting a single category correctly", async function () {
             if (mockRequest.query.returns) {
                 mockRequest.query.returns({
