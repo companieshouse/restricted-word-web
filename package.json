@@ -93,6 +93,7 @@
     "babel-loader": "~9.2.1",
     "chai": "~4.5.0",
     "chai-as-promised": "~7.1.2",
+    "chokidar": "^4.0.3",
     "eslint": "^10.8.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
@@ -135,6 +136,9 @@
     "minimatch": "^11.0.10",
     "nodemon": {
       "chokidar": "4.0.3"
+    },
+    "nunjucks": {
+      "chokidar": "$chokidar"
     }
   },
   "allowScripts": {
