@@ -1,4 +1,2 @@
-import { Category, getCategoryName } from "./Category";
-import { UpdateFields } from "./UpdateFields";
-
-export { Category, getCategoryName, UpdateFields };
+export { Category, getCategoryName } from "./Category";
+export { UpdateFields } from "./UpdateFields";

@@ -3,7 +3,7 @@ import ApplicationConfiguration from "./ApplicationConfiguration";
 const otlpEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT;
 
 const config: ApplicationConfiguration = {
-    port: parseInt(process.env.RESTRICTED_WORD_WEB_PORT as string),
+    port: Number.parseInt(process.env.RESTRICTED_WORD_WEB_PORT as string),
     apiAddress: process.env.INTERNAL_API_URL as string,
     internalApiKey: process.env.CHS_INTERNAL_API_KEY as string,
     env: (process.env.NODE_ENV || "development").toLowerCase(),
@@ -30,7 +30,7 @@ if (httpsProxy) {
 
     config.proxy = {
         host: proxyUrl.hostname,
-        port: parseInt(proxyUrl.port),
+        port: Number.parseInt(proxyUrl.port),
     };
 }
 

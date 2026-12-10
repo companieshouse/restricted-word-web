@@ -46,7 +46,8 @@ class RestrictedWordController {
             contains: filterWord || undefined,
         };
 
-        const superRestrictedStatus = request.query.filterSuperRestricted;
+        const { filterSuperRestricted, deletedStatus: deletedStatusParam } = request.query;
+        const superRestrictedStatus = typeof filterSuperRestricted === "string" ? filterSuperRestricted : undefined;
 
         if (superRestrictedStatus === "Normal") {
             queryOptions.superRestricted = false;
@@ -54,7 +55,7 @@ class RestrictedWordController {
             queryOptions.superRestricted = true;
         }
 
-        const deletedStatus = request.query.deletedStatus;
+        const deletedStatus = typeof deletedStatusParam === "string" ? deletedStatusParam : undefined;
 
         if (deletedStatus === "Active") {
             queryOptions.deleted = false;
@@ -93,11 +94,11 @@ class RestrictedWordController {
         const urlParams: string[] = [];
 
         if (superRestrictedStatus) {
-            urlParams.push(`filterSuperRestricted=${superRestrictedStatus}`);
+            urlParams.push(`filterSuperRestricted=${encodeURIComponent(superRestrictedStatus)}`);
         }
 
         if (deletedStatus) {
-            urlParams.push(`deletedStatus=${deletedStatus}`);
+            urlParams.push(`deletedStatus=${encodeURIComponent(deletedStatus)}`);
         }
 
         if (categorySelection) {
@@ -130,7 +131,7 @@ class RestrictedWordController {
         if (url?.startsWith(config.baseUrl)) {
             return response.redirect(url);
         }
-        throw Error(`Provided url: (${url}) is not valid.`);
+        throw new Error(`Provided url: (${url}) is not valid.`);
     }
 
     private static isValidId(id: string) {
@@ -150,7 +151,7 @@ class RestrictedWordController {
 
         try {
             if (!RestrictedWordController.isValidId(id)) {
-                throw Error(`Provided id: (${id}) is not valid. Must be alpha numeric.`);
+                throw new Error(`Provided id: (${id}) is not valid. Must be alpha numeric.`);
             }
 
             let whichFieldUpdate;
@@ -229,12 +230,7 @@ class RestrictedWordController {
     private static haveCategoriesChanged(categories: string[], originalCategories: string[]) {
         return (
             categories.length !== originalCategories.length ||
-            categories.find(element => {
-                if (!originalCategories.includes(element)) {
-                    return true;
-                }
-                return false;
-            })
+            categories.some(element => !originalCategories.includes(element))
         );
     }
 

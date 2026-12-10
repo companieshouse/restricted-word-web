@@ -105,7 +105,7 @@ describe("RestrictedWordController", function () {
 
             await restrictedWordController.getWord(mockRequest, mockResponse);
 
-            mockResponse.received().render(getWordViewName, Arg.any());
+            expect(() => mockResponse.received().render(getWordViewName, Arg.any())).to.not.throw();
         });
 
         it("renders the true super restricted value correctly", async function () {
@@ -241,8 +241,8 @@ describe("RestrictedWordController", function () {
             mockResponse.received().render(
                 "word",
                 Arg.is((options: any) => {
-                    expect(options.wordHistory.length).to.equal(2);
-                    expect(options.wordCategoryHistory.length).to.equal(2);
+                    expect(options.wordHistory).to.have.lengthOf(2);
+                    expect(options.wordCategoryHistory).to.have.lengthOf(2);
 
                     const record1SuperRestricted = options.wordHistory[0];
                     const record2SuperRestricted = options.wordHistory[1];
@@ -584,7 +584,7 @@ describe("RestrictedWordController", function () {
             }
             await restrictedWordController.getAllWords(mockRequest, mockResponse);
 
-            mockResponse.received().render(getAllWordsViewName, Arg.any());
+            expect(() => mockResponse.received().render(getAllWordsViewName, Arg.any())).to.not.throw();
         });
 
         it("returns deletedWord and addedWord if supplied", async function () {
@@ -707,6 +707,38 @@ describe("RestrictedWordController", function () {
                     expect(options.filterParams.superRestricted).to.equal("Normal");
                     expect(options.filterParams.word).to.be.empty;
                     expect(options.filterUrl).to.equal(expectedFilterUrl);
+
+                    return true;
+                })
+            );
+        });
+
+        it("ignores non-string deletedStatus and filterSuperRestricted values", async function () {
+            if (mockRequest.query.returns) {
+                mockRequest.query.returns({
+                    filterWord: "",
+                    deletedStatus: { a: "Deleted" },
+                    filterSuperRestricted: ["Super"],
+                });
+            }
+
+            await restrictedWordController.getAllWords(mockRequest, mockResponse);
+
+            mockApiClient.received().getAllRestrictedWords(
+                Arg.is((options: any) => {
+                    expect(options.deleted).to.not.exist;
+                    expect(options.superRestricted).to.not.exist;
+
+                    return true;
+                })
+            );
+
+            mockResponse.received().render(
+                getAllWordsViewName,
+                Arg.is((options: any) => {
+                    expect(options.filterParams.status).to.be.undefined;
+                    expect(options.filterParams.superRestricted).to.be.undefined;
+                    expect(options.filterUrl).to.equal("?");
 
                     return true;
                 })
@@ -885,7 +917,7 @@ describe("RestrictedWordController", function () {
         it("returns the correct view", async function () {
             await restrictedWordController.getCreateNewWord(mockRequest, mockResponse);
 
-            mockResponse.received().render(createNewWordViewName);
+            expect(() => mockResponse.received().render(createNewWordViewName)).to.not.throw();
         });
     });
 
@@ -903,11 +935,13 @@ describe("RestrictedWordController", function () {
 
             await restrictedWordController.postCreateNewWord(mockRequest, mockResponse);
 
-            mockApiClient
-                .received()
-                .createRestrictedWord(exampleWord1, exampleCreatedReason, exampleCategories2Array, false, false);
+            expect(() =>
+                mockApiClient
+                    .received()
+                    .createRestrictedWord(exampleWord1, exampleCreatedReason, exampleCategories2Array, false, false)
+            ).to.not.throw();
 
-            mockResponse.received().redirect(expectedRedirectUrl, Arg.any());
+            expect(() => mockResponse.received().redirect(expectedRedirectUrl, Arg.any())).to.not.throw();
         });
 
         it("renders the create view with errors and the word, if the api raises errors, and logs error", async function () {
@@ -1078,11 +1112,13 @@ describe("RestrictedWordController", function () {
 
             await restrictedWordController.postCreateNewWord(mockRequest, mockResponse);
 
-            mockApiClient
-                .received()
-                .createRestrictedWord(exampleWord1, exampleCreatedReason, expectedCategoriesArray, false, false);
+            expect(() =>
+                mockApiClient
+                    .received()
+                    .createRestrictedWord(exampleWord1, exampleCreatedReason, expectedCategoriesArray, false, false)
+            ).to.not.throw();
 
-            mockResponse.received().redirect(expectedRedirectUrl, Arg.any());
+            expect(() => mockResponse.received().redirect(expectedRedirectUrl, Arg.any())).to.not.throw();
         });
     });
 
@@ -1240,11 +1276,13 @@ describe("RestrictedWordController", function () {
 
             await restrictedWordController.postDeleteWord(mockRequest, mockResponse);
 
-            mockApiClient.received().deleteRestrictedWord(exampleId, exampleDelReason);
+            expect(() => mockApiClient.received().deleteRestrictedWord(exampleId, exampleDelReason)).to.not.throw();
 
-            mockResponse
-                .received()
-                .redirect(`/${mockConfig.urlPrefix}/?deletedWord=${encodeURIComponent(exampleWord1)}`, Arg.any());
+            expect(() =>
+                mockResponse
+                    .received()
+                    .redirect(`/${mockConfig.urlPrefix}/?deletedWord=${encodeURIComponent(exampleWord1)}`, Arg.any())
+            ).to.not.throw();
         });
 
         it("returns and logs an error and the word/ID if the api throws an error", async function () {

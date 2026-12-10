@@ -27,7 +27,9 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,json}": ["prettier --write"]
+    "*.{ts,json}": [
+      "prettier --write"
+    ]
   },
   "repository": {
     "type": "git",
@@ -45,17 +47,17 @@
     "@companieshouse/structured-logging-node": "^2.0.15",
     "@companieshouse/web-security-node": "^4.4.24",
     "@opentelemetry/api": "^1.9.1",
-    "@opentelemetry/api-logs": "^0.221.0",
-    "@opentelemetry/auto-instrumentations-node": "^0.79.0",
+    "@opentelemetry/api-logs": "^0.223.2",
+    "@opentelemetry/auto-instrumentations-node": "^0.81.2",
     "@opentelemetry/baggage-span-processor": "^0.5.0",
-    "@opentelemetry/exporter-metrics-otlp-http": "^0.221.0",
-    "@opentelemetry/exporter-metrics-otlp-proto": "^0.221.0",
-    "@opentelemetry/exporter-trace-otlp-http": "^0.221.0",
-    "@opentelemetry/exporter-trace-otlp-proto": "^0.221.0",
-    "@opentelemetry/sdk-logs": "^0.221.0",
-    "@opentelemetry/sdk-metrics": "^2.10.0",
-    "@opentelemetry/sdk-node": "^0.221.0",
-    "@opentelemetry/sdk-trace-node": "^2.10.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.223.2",
+    "@opentelemetry/exporter-metrics-otlp-proto": "^0.223.2",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.223.2",
+    "@opentelemetry/exporter-trace-otlp-proto": "^0.223.2",
+    "@opentelemetry/sdk-logs": "^0.223.2",
+    "@opentelemetry/sdk-metrics": "^2.12.1",
+    "@opentelemetry/sdk-node": "^0.223.2",
+    "@opentelemetry/sdk-trace-node": "^2.12.1",
     "axios": "1.20.0",
     "cookie-parser": "~1.4.7",
     "express": "^4.22.2",
@@ -91,12 +93,13 @@
     "babel-loader": "~9.2.1",
     "chai": "~4.5.0",
     "chai-as-promised": "~7.1.2",
+    "chokidar": "^4.0.3",
     "eslint": "^10.8.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
     "husky": "^9.1.7",
     "lint-staged": "^17.2.0",
-    "mocha": "^11.7.6",
+    "mocha": "^12.0.3",
     "nodemon": "~3.1.14",
     "nyc": "^18.0.0",
     "prettier": "^3.9.6",
@@ -118,18 +121,35 @@
     "brace-expansion@^1.0.0": "1.1.21",
     "brace-expansion@^2.0.0": "2.1.7",
     "brace-expansion@^5.0.0": "5.0.12",
-    "follow-redirects": "1.16.1",
-    "js-yaml": "4.3.2",
+    "follow-redirects": "1.16.3",
+
+    "js-yaml@^3.0.0": "3.15.2",
     "glob-parent": "^6.0.2",
     "msgpack5": "^6.0.2",
     "qs": "6.16.1",
-    "serialize-javascript": "7.0.5",
+    "serialize-javascript": "7.1.4",
     "uuid": "^11.1.1",
-    "protobufjs": "8.7.1",
-    "diff": "^9.0.0",
+    "protobufjs": "7.6.6",
+    "diff@^4.0.0": "4.0.4",
     "adm-zip": "^0.6.1",
+    "gaxios": "^7.3.1",
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10",
+    "@companieshouse/structured-logging-node": {
+      "@opentelemetry/sdk-node": "$@opentelemetry/sdk-node",
+      "@opentelemetry/sdk-logs": "$@opentelemetry/sdk-logs",
+      "@opentelemetry/exporter-logs-otlp-http": "^0.223.2",
+      "@opentelemetry/winston-transport": "^0.34.0"
+    },
     "nodemon": {
       "chokidar": "4.0.3"
+    },
+    "nunjucks": {
+      "chokidar": "$chokidar"
     }
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "protobufjs": false
   }
 }
