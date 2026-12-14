@@ -11,7 +11,7 @@ import createAuthenticationMiddleware from "./middleware/createAuthenticationMid
 import createNotFoundMiddleware from "./middleware/createNotFoundMiddleware";
 import express from "express";
 import helmet from "helmet";
-import path from "path";
+import path from "node:path";
 import csrfErrorHandler from "./middleware/createCsrfErrorMiddleware";
 
 const logger = createLogger(config.applicationNamespace);

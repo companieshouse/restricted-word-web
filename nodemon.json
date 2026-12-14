@@ -1,6 +1,7 @@
 {
     "exec": "node --inspect=0.0.0.0:48132 -r ts-node/register ./src/bin/nodemon-entry.ts",
     "ext": "ts,html,njk,json,js",
+    "pollingInterval": 100,
     "watch": ["./src", "./locales", "./views"],
     "events": {
         "restart": "echo '🔄 '  Nodemon Restarting...",

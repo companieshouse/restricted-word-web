@@ -32,7 +32,7 @@ const createAuthenticationMiddleware = function (): RequestHandler {
                 request.body.loggedInUserEmail = userInfo[UserProfileKeys.Email];
                 // /Not optimal
 
-                if (permissions !== undefined && permissions["/admin/restricted-word"] === 1) {
+                if (permissions?.["/admin/restricted-word"] === 1) {
                     return next();
                 } else {
                     logger.infoRequest(

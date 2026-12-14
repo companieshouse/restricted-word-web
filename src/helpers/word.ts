@@ -27,7 +27,7 @@ const htmlEscapeMap: Record<string, string> = {
 
 function getCategoriesListHtml(categories: string[], mappedCategoryOverride?: Record<string, string[]>): string {
     // Protects against accidental inclusion of HTML tags by escaping
-    const escapeHtml = (str: string): string => str.replace(/[&<>"']/g, tag => htmlEscapeMap[tag] ?? tag);
+    const escapeHtml = (str: string): string => str.replaceAll(/[&<>"']/g, tag => htmlEscapeMap[tag] ?? tag);
 
     let categoriesListHtml: string = "";
     if (categories.length > 0) {

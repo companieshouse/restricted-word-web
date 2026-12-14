@@ -11,9 +11,9 @@ import moment from "moment";
 import { UpdateFields } from "../enums";
 
 class RestrictedWordApiClient {
-    private _logger: ApplicationLogger = createLogger(config.applicationNamespace);
+    private readonly _logger: ApplicationLogger = createLogger(config.applicationNamespace);
 
-    private _username: string;
+    private readonly _username: string;
 
     public constructor(username: string) {
         this._username = username;

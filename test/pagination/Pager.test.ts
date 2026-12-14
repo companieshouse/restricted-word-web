@@ -60,6 +60,21 @@ describe("Pager", function () {
                 expect(paginationOptions.currentPage).to.equal(1);
             });
 
+            it("defaults to page 1 if the page is not a number", function () {
+                const paginationOptions = getPaginationOptions("abc", 100);
+
+                expect(paginationOptions.currentPage).to.equal(1);
+                expect(paginationOptions.startOfPage).to.equal(1);
+                expect(paginationOptions.endOfPage).to.equal(30);
+            });
+
+            it("limits the ending result index to the number of results on the last page", function () {
+                const paginationOptions = getPaginationOptions("4", 100);
+
+                expect(paginationOptions.startOfPage).to.equal(91);
+                expect(paginationOptions.endOfPage).to.equal(100);
+            });
+
             it("defaults to the last page if the page is over the last page", function () {
                 const pager = new Pager("11", createResults(300));
                 const paginationOptions = pager.getPaginationOptions();
